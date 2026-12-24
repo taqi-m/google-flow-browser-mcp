@@ -1,0 +1,1924 @@
+{
+  "version": 1,
+  "controls": {
+    "dashboard.projectsTab": {
+      "description": "Projects tab on the Flow homepage (homepage defaults to Quick Flows)",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "tab",
+          "name": "Projects"
+        },
+        {
+          "type": "text",
+          "text": "Projects",
+          "exact": true
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Projects tab is visible without error dialog"
+    },
+    "dashboard.newProjectButton": {
+      "description": "Create a new Flow project from the dashboard Projects tab",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "New project"
+        },
+        {
+          "type": "aria",
+          "label": "New project"
+        },
+        {
+          "type": "css",
+          "selector": "button[data-testid=\"new-project-btn\"]"
+        },
+        {
+          "type": "text",
+          "text": "New project"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "New project button is visible without error dialog"
+    },
+    "dashboard.projectCard": {
+      "description": "Project card container on the dashboard Projects tab",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-project-card"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Project card element is visible without error dialog"
+    },
+    "dashboard.renameProjectButton": {
+      "description": "Edit project title button on a dashboard project card",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-project-card:has(a[href*=\"{{projectId}}\"]) button[aria-label=\"Edit project title\"]"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Edit project title button is visible on the target project card"
+    },
+    "dashboard.projectTitleInput": {
+      "description": "Inline project title input on a dashboard project card",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-project-card:has(a[href*=\"{{projectId}}\"]) input.title-input"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Inline title input is visible for the project card"
+    },
+    "dashboard.deleteProjectButton": {
+      "description": "Delete project button on a dashboard project card",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-project-card:has(a[href*=\"{{projectId}}\"]) button[aria-label=\"Delete project\"]"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Delete project button is visible on the target project card"
+    },
+    "dashboard.confirmDeleteButton": {
+      "description": "Confirm deletion button inside the delete project dialog",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "[role=\"dialog\"] button:has-text(\"Delete project\"), mat-dialog-container button:has-text(\"Delete project\")"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Delete project"
+        }
+      ],
+      "verifyRule": "Delete confirmation dialog button is visible"
+    },
+    "dashboard.accountDetailsButton": {
+      "description": "Account details trigger button on the dashboard",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Account details"
+        },
+        {
+          "type": "aria",
+          "label": "Account details"
+        }
+      ],
+      "verifyOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Account settings"
+      },
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Account settings dialog opens without error dialog"
+    },
+    "dashboard.accountSettingsDialog": {
+      "description": "Account settings dialog showing account email, tier, and credits",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "dialog",
+          "name": "Account settings"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Account settings dialog is visible without error dialog"
+    },
+    "workspace.mediaViewport": {
+      "description": "Virtual scroll viewport for the project media grid",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "cdk-virtual-scroll-viewport"
+        }
+      ],
+      "verifyRule": "Media grid virtual scroll viewport is present"
+    },
+    "workspace.mediaTile": {
+      "description": "Generic media grid tile container in the workspace",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-grid-tile-container"
+        },
+        {
+          "type": "css",
+          "selector": "flow-image-tile"
+        }
+      ],
+      "verifyRule": "Media grid tile container is visible"
+    },
+    "workspace.mediaCard": {
+      "description": "Specific media tile in the workspace grid by mediaGenerationId",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-grid-tile-container:has([data-media-id=\"{{mediaGenerationId}}\"])"
+        },
+        {
+          "type": "css",
+          "selector": "flow-image-tile:has(img.image[data-media-id=\"{{mediaGenerationId}}\"])"
+        },
+        {
+          "type": "css",
+          "selector": "img.image[data-media-id=\"{{mediaGenerationId}}\"]"
+        },
+        {
+          "type": "css",
+          "selector": "[data-media-id=\"{{mediaGenerationId}}\"]"
+        }
+      ],
+      "verifyRule": "Target media card is visible in workspace grid"
+    },
+    "workspace.addMediaMenuButton": {
+      "description": "Add media menu button in the workspace top bar",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Add media menu"
+        },
+        {
+          "type": "aria",
+          "label": "Add media menu"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Add media menu button is visible without error dialog"
+    },
+    "workspace.projectMoreOptionsButton": {
+      "description": "Project overflow menu button (Rename, View trash, Delete) in the workspace top bar",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "More options for the project"
+        },
+        {
+          "type": "aria",
+          "label": "More options for the project"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Project more options button is visible without error dialog"
+    },
+    "workspace.appMoreOptionsButton": {
+      "description": "Top-right app bar overflow menu button (contains Download project) in the workspace",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-more-options-menu button[aria-label=\"More options\"]"
+        },
+        {
+          "type": "css",
+          "selector": "flow-more-options-menu button"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "App bar More options button is visible without error dialog"
+    },
+    "workspace.downloadProjectMenuItem": {
+      "description": "Download project menu item inside the app bar More options menu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Download project"
+        },
+        {
+          "type": "text",
+          "text": "Download project"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Download project menu item is visible without error dialog"
+    },
+    "workspace.downloadProjectDialog": {
+      "description": "Download project? confirmation dialog",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "dialog",
+          "name": "Download project?"
+        },
+        {
+          "type": "css",
+          "selector": "[role=\"dialog\"]:has-text(\"Download project?\")"
+        }
+      ],
+      "verifyRule": "Download project confirmation dialog is visible"
+    },
+    "workspace.confirmDownloadProjectButton": {
+      "description": "Download confirmation button inside the Download project? dialog",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "[role=\"dialog\"]:has-text(\"Download project?\") button:has-text(\"Download\")"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Download"
+        }
+      ],
+      "verifyRule": "Download confirmation button is visible inside Download project dialog"
+    },
+    "workspace.bulkSelectToggle": {
+      "description": "Toggle bulk selection mode in the workspace",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Select"
+        },
+        {
+          "type": "aria",
+          "label": "Select"
+        },
+        {
+          "type": "css",
+          "selector": "[data-testid=\"bulk-select-toggle\"]"
+        }
+      ],
+      "verifyRule": "Bulk select toggle is visible"
+    },
+    "workspace.mediaCardSelect": {
+      "description": "Selection checkbox on a media tile for bulk actions",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-grid-tile-container:has([data-media-id=\"{{mediaGenerationId}}\"]) input[type=\"checkbox\"]"
+        },
+        {
+          "type": "css",
+          "selector": "[data-media-id=\"{{mediaGenerationId}}\"] [role=\"checkbox\"]"
+        }
+      ],
+      "verifyRule": "Media tile selection control is visible"
+    },
+    "workspace.bulkDeleteButton": {
+      "description": "Bulk move-to-trash / delete button for selected media tiles",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Move to trash"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Delete"
+        },
+        {
+          "type": "css",
+          "selector": "[data-testid=\"bulk-delete\"]"
+        }
+      ],
+      "verifyRule": "Bulk delete action button is visible"
+    },
+    "composer.flowAgentToggle": {
+      "description": "Flow Agent mode switch button in the composer bar (aria-pressed)",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Flow Agent"
+        },
+        {
+          "type": "aria",
+          "label": "Flow Agent"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Flow Agent toggle button is visible without error dialog"
+    },
+    "composer.promptInput": {
+      "description": "Main prompt text input in the workspace composer bar",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "What do you want to create?"
+        },
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "Describe your goal"
+        },
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "Describe what you want to create"
+        },
+        {
+          "type": "aria",
+          "label": "Prompt"
+        },
+        {
+          "type": "css",
+          "selector": "textarea[data-testid=\"prompt-input\"]"
+        },
+        {
+          "type": "text",
+          "text": "Describe what you want to create"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Sign in"
+      },
+      "verifyRule": "Prompt input is visible and sign-in dialog is not open"
+    },
+    "composer.attachButton": {
+      "description": "Attach ingredients / media button in the composer bar",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Add ingredients to the prompt box"
+        },
+        {
+          "type": "aria",
+          "label": "Add ingredients to the prompt box"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Attach button is visible without error dialog"
+    },
+    "composer.settingsTrigger": {
+      "description": "Settings popover trigger button in Image/Video mode composer bar",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Settings trigger"
+        },
+        {
+          "type": "aria",
+          "label": "Settings trigger"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Image/Video mode settings trigger is visible without error dialog"
+    },
+    "composer.useSidePanelButton": {
+      "description": "Open Agent side panel button in the composer bar",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Use side panel"
+        },
+        {
+          "type": "aria",
+          "label": "Use side panel"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Use side panel button is visible without error dialog"
+    },
+    "composer.mentionOption": {
+      "description": "Autocomplete option in the @-mention asset picker overlay",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "option",
+          "name": "{{query}}"
+        },
+        {
+          "type": "role",
+          "role": "option",
+          "name": "{{token}}"
+        },
+        {
+          "type": "text",
+          "text": "{{query}}"
+        }
+      ],
+      "verifyRule": "Mention option matches requested asset/character"
+    },
+    "composer.attachmentChips": {
+      "description": "Attached ingredient chips inside the composer bar",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "[data-testid=\"attachment-chip\"], .attachment-chip"
+        }
+      ],
+      "verifyRule": "Attachment chips container/items are queryable"
+    },
+    "composer.removeAttachmentButton": {
+      "description": "Remove button on an attached ingredient chip",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "[data-attachment-id=\"{{id}}\"] button, [aria-label*=\"Remove {{label}}\"]"
+        }
+      ],
+      "verifyRule": "Remove attachment button is clickable"
+    },
+    "composer.submitButton": {
+      "description": "Generate / submit prompt button in the composer bar",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Start generation"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Create"
+        },
+        {
+          "type": "aria",
+          "label": "Create"
+        },
+        {
+          "type": "css",
+          "selector": "button[data-testid=\"submit-prompt\"]"
+        },
+        {
+          "type": "text",
+          "text": "Create"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Upgrade"
+      },
+      "verifyRule": "Submit button is visible without upgrade paywall dialog"
+    },
+    "settings.openButton": {
+      "description": "Open the Agent settings drawer in the workspace",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Agent settings"
+        },
+        {
+          "type": "aria",
+          "label": "Agent settings"
+        },
+        {
+          "type": "text",
+          "text": "Agent settings"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Agent settings heading becomes visible without error dialog"
+    },
+    "settings.drawer": {
+      "description": "Agent settings drawer heading",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "heading",
+          "name": "Agent settings"
+        },
+        {
+          "type": "css",
+          "selector": "[data-testid=\"settings-drawer\"]"
+        }
+      ],
+      "verifyRule": "Agent settings heading is visible"
+    },
+    "settings.drawerToggle": {
+      "description": "Toggle button for the generation/agent settings drawer or popover",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Settings trigger"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Agent settings"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Settings"
+        },
+        {
+          "type": "aria",
+          "label": "Settings"
+        },
+        {
+          "type": "css",
+          "selector": "button[data-testid=\"settings-toggle\"]"
+        },
+        {
+          "type": "text",
+          "text": "Settings"
+        }
+      ],
+      "verifyOpen": {
+        "type": "css",
+        "selector": "[data-testid=\"settings-drawer\"]"
+      },
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Settings drawer is open and no error dialog is shown"
+    },
+    "settings.approvalOption": {
+      "description": "Agent credit-spend approval radio option (Always/ask or Never/auto)",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{approvalLabel}}"
+        },
+        {
+          "type": "text",
+          "text": "{{approvalLabel}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{approval}}"
+        },
+        {
+          "type": "css",
+          "selector": "[data-approval=\"{{approval}}\"]"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Approval radio option is selectable without error dialog"
+    },
+    "settings.drawerClose": {
+      "description": "Close the Agent settings drawer",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Back"
+        },
+        {
+          "type": "aria",
+          "label": "Back"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Back button closes Agent settings drawer without error dialog"
+    },
+    "settings.modeOption": {
+      "description": "Mode selector option (Image, Video, or Agent) in settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{mode}}"
+        },
+        {
+          "type": "role",
+          "role": "tab",
+          "name": "{{mode}}"
+        },
+        {
+          "type": "aria",
+          "label": "{{mode}}"
+        },
+        {
+          "type": "css",
+          "selector": "[data-testid=\"mode-{{mode}}\"]"
+        },
+        {
+          "type": "text",
+          "text": "{{mode}}",
+          "exact": true
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Mode option matches requested mode without error dialog"
+    },
+    "settings.modelSelect": {
+      "description": "Model family dropdown trigger in generation settings popover",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Select model family"
+        },
+        {
+          "type": "aria",
+          "label": "Select model family"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Model family dropdown opens without error dialog"
+    },
+    "settings.modelOption": {
+      "description": "Model selector option in the settings drawer/popover",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "{{modelLabel}}"
+        },
+        {
+          "type": "role",
+          "role": "menuitemradio",
+          "name": "{{modelLabel}}"
+        },
+        {
+          "type": "text",
+          "text": "{{modelLabel}}"
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{modelLabel}}"
+        },
+        {
+          "type": "role",
+          "role": "option",
+          "name": "{{modelLabel}}"
+        },
+        {
+          "type": "aria",
+          "label": "{{modelLabel}}"
+        },
+        {
+          "type": "css",
+          "selector": "[data-model-label=\"{{modelLabel}}\"]"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Model option is selectable without error dialog"
+    },
+    "settings.imageDefaultsButton": {
+      "description": "Open Image defaults sub-panel in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Image defaults"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Image defaults sub-panel opens without error dialog"
+    },
+    "settings.videoDefaultsButton": {
+      "description": "Open Video defaults sub-panel in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Video defaults"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Video defaults sub-panel opens without error dialog"
+    },
+    "settings.addInstructionButton": {
+      "description": "Add new memory/instruction item in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Add new"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Add new memory button creates an instruction input"
+    },
+    "settings.useMemorySwitch": {
+      "description": "Use memory toggle switch in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "switch",
+          "name": "Use memory"
+        },
+        {
+          "type": "aria",
+          "label": "Use memory"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Use memory switch is toggleable without error dialog"
+    },
+    "settings.memoryTitleInput": {
+      "description": "Memory title textbox in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "Memory title"
+        },
+        {
+          "type": "aria",
+          "label": "Memory title"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Memory title input is editable without error dialog"
+    },
+    "settings.addReferenceButton": {
+      "description": "Add reference button on a memory item in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Add reference"
+        },
+        {
+          "type": "aria",
+          "label": "Add reference"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Add reference button is clickable without error dialog"
+    },
+    "settings.expandDescriptionButton": {
+      "description": "Expand description button on a memory item in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Expand description"
+        },
+        {
+          "type": "aria",
+          "label": "Expand description"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Expand description button is clickable without error dialog"
+    },
+    "settings.instructionInput": {
+      "description": "Memory description textbox in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "Memory description"
+        },
+        {
+          "type": "placeholder",
+          "placeholder": "Add new instruction, style, or context"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Memory description input is editable"
+    },
+    "settings.deleteInstructionButton": {
+      "description": "Delete memory/instruction item in Agent settings",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Delete memory"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Delete memory button removes an instruction item"
+    },
+    "settings.ratioSelect": {
+      "description": "Aspect ratio dropdown trigger in Image defaults / settings popover",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Aspect ratio:"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Aspect ratio menu opens without error dialog"
+    },
+    "settings.ratioOption": {
+      "description": "Aspect ratio option in the settings drawer or popover",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitemradio",
+          "name": "{{ratioLabel}}"
+        },
+        {
+          "type": "role",
+          "role": "menuitemradio",
+          "name": "{{ratio}}"
+        },
+        {
+          "type": "text",
+          "text": "{{ratioLabel}}"
+        },
+        {
+          "type": "text",
+          "text": "{{ratio}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{ratio}}"
+        },
+        {
+          "type": "role",
+          "role": "option",
+          "name": "{{ratio}}"
+        },
+        {
+          "type": "aria",
+          "label": "{{ratio}}"
+        },
+        {
+          "type": "css",
+          "selector": "[data-ratio=\"{{ratio}}\"]"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Aspect ratio option is selectable without error dialog"
+    },
+    "settings.countOption": {
+      "description": "Number of outputs radio option in Image/Video defaults",
+      "strategies": [
+        {
+          "type": "text",
+          "text": "x{{count}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "x{{count}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{count}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "option",
+          "name": "{{count}}"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Output count option is selectable without error dialog"
+    },
+    "settings.durationOption": {
+      "description": "Video duration radio option in Video defaults",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{duration}}"
+        },
+        {
+          "type": "text",
+          "text": "{{duration}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "option",
+          "name": "{{duration}}"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Duration option is selectable without error dialog"
+    },
+    "settings.thinkingOption": {
+      "description": "Thinking level radio option (Low, Medium, High) in Image defaults",
+      "strategies": [
+        {
+          "type": "text",
+          "text": "{{thinkingLabel}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{thinkingLabel}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{thinking}}"
+        },
+        {
+          "type": "aria",
+          "label": "{{thinkingLabel}}"
+        },
+        {
+          "type": "css",
+          "selector": "[data-thinking=\"{{thinking}}\"]"
+        },
+        {
+          "type": "text",
+          "text": "{{thinking}}",
+          "exact": true
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Thinking level option is selectable without error dialog"
+    },
+    "settings.resolutionOption": {
+      "description": "Image resolution radio option (1k, 2k) in Image defaults",
+      "strategies": [
+        {
+          "type": "text",
+          "text": "{{resolutionLabel}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{resolutionLabel}}",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{resolution}}"
+        },
+        {
+          "type": "aria",
+          "label": "{{resolutionLabel}}"
+        },
+        {
+          "type": "css",
+          "selector": "[data-resolution=\"{{resolution}}\"]"
+        },
+        {
+          "type": "text",
+          "text": "{{resolution}}",
+          "exact": true
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Resolution option is selectable without error dialog"
+    },
+    "assetPicker.selectProjectCombobox": {
+      "description": "Project filter combobox inside the asset picker modal",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "combobox",
+          "name": "Select project"
+        },
+        {
+          "type": "aria",
+          "label": "Select project"
+        }
+      ],
+      "verifyRule": "Select project combobox is visible"
+    },
+    "assetPicker.filterTab": {
+      "description": "Category tab inside the asset picker Category navigation tablist",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "tab",
+          "name": "{{filter}}"
+        },
+        {
+          "type": "role",
+          "role": "tab",
+          "name": "{{type}}"
+        },
+        {
+          "type": "text",
+          "text": "{{filter}}",
+          "exact": true
+        }
+      ],
+      "verifyRule": "Category filter tab is selectable"
+    },
+    "assetPicker.uploadButton": {
+      "description": "Upload media button inside the asset picker modal",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Upload media"
+        },
+        {
+          "type": "aria",
+          "label": "Upload media"
+        },
+        {
+          "type": "text",
+          "text": "Upload media"
+        },
+        {
+          "type": "css",
+          "selector": "button[data-testid=\"asset-upload-btn\"]"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Upload"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Upload media button is accessible without error dialog"
+    },
+    "assetPicker.fileInput": {
+      "description": "Hidden file input for uploading media in the asset picker",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "input[type=\"file\"]"
+        }
+      ],
+      "verifyRule": "File input element is present"
+    },
+    "assetPicker.searchInput": {
+      "description": "Search assets textbox inside the asset picker modal",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "Search assets"
+        },
+        {
+          "type": "aria",
+          "label": "Search assets"
+        },
+        {
+          "type": "placeholder",
+          "placeholder": "Search assets"
+        }
+      ],
+      "verifyRule": "Search assets textbox is visible"
+    },
+    "assetPicker.sortAssetsCombobox": {
+      "description": "Sort assets combobox inside the asset picker modal",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "combobox",
+          "name": "Sort assets"
+        },
+        {
+          "type": "aria",
+          "label": "Sort assets"
+        }
+      ],
+      "verifyRule": "Sort assets combobox is visible"
+    },
+    "assetPicker.assetList": {
+      "description": "Asset list listbox inside the asset picker modal",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "listbox",
+          "name": "Asset list"
+        },
+        {
+          "type": "aria",
+          "label": "Asset list"
+        }
+      ],
+      "verifyRule": "Asset list listbox is visible"
+    },
+    "assetPicker.assetItem": {
+      "description": "Selectable asset option inside the asset picker Asset list",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "[role=\"listbox\"] [data-asset-id=\"{{id}}\"], [role=\"listbox\"] [data-media-id=\"{{id}}\"]"
+        },
+        {
+          "type": "css",
+          "selector": "[data-reference-id=\"{{referenceId}}\"]"
+        },
+        {
+          "type": "css",
+          "selector": "[role=\"listbox\"] [role=\"option\"]:has-text(\"{{id}}\")"
+        }
+      ],
+      "verifyRule": "Target asset item is visible in the asset list"
+    },
+    "assetPicker.confirmButton": {
+      "description": "Add to prompt confirmation button inside the asset picker modal",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Add to prompt"
+        },
+        {
+          "type": "aria",
+          "label": "Add to prompt"
+        },
+        {
+          "type": "text",
+          "text": "Add to prompt"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Add to prompt button is clickable without error dialog"
+    },
+    "mediaMenu.triggerButton": {
+      "description": "More options button on a generated media tile",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "flow-grid-tile-container:has([data-media-id=\"{{mediaGenerationId}}\"]) button[aria-label=\"More options\"]"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "More options"
+        },
+        {
+          "type": "aria",
+          "label": "More options"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "More options button opens media action menu without error dialog"
+    },
+    "mediaMenu.downloadButton": {
+      "description": "Download menu item (opens 1K Original / 2K Upscaled / 4K Upscaled submenu)",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Download"
+        },
+        {
+          "type": "text",
+          "text": "Download",
+          "exact": true
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Download menu item is visible without error dialog"
+    },
+    "mediaMenu.downloadOriginalOption": {
+      "description": "1K Original size (1K) option inside the Download submenu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "1K Original size (1K)"
+        },
+        {
+          "type": "text",
+          "text": "1K Original size (1K)"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "1K Original size option is selectable without error dialog"
+    },
+    "mediaMenu.upscaleButton": {
+      "description": "Download/Upscale action inside the media card action menu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Download"
+        },
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Upscale"
+        },
+        {
+          "type": "aria",
+          "label": "Upscale"
+        },
+        {
+          "type": "css",
+          "selector": "[data-testid=\"media-upscale\"]"
+        },
+        {
+          "type": "text",
+          "text": "Upscale"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Download/Upscale menu item is visible without error dialog"
+    },
+    "mediaMenu.resolutionOption": {
+      "description": "Upscale resolution option inside the Download submenu (e.g. 2K Upscaled, 4K Upscaled)",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "{{resolutionLabel}}"
+        },
+        {
+          "type": "text",
+          "text": "{{resolutionLabel}}"
+        },
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "{{resolution}}"
+        },
+        {
+          "type": "text",
+          "text": "{{resolution}}"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Resolution option is selectable without error dialog"
+    },
+    "mediaMenu.deleteButton": {
+      "description": "Move to trash menu item inside the media card action menu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Move to trash"
+        },
+        {
+          "type": "text",
+          "text": "Move to trash",
+          "exact": true
+        },
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Delete"
+        },
+        {
+          "type": "text",
+          "text": "Delete",
+          "exact": true
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Move to trash menu item is visible without error dialog"
+    },
+    "mediaMenu.confirmDeleteButton": {
+      "description": "Confirm move-to-trash / delete button if a confirmation dialog appears",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Move to trash"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Delete"
+        },
+        {
+          "type": "css",
+          "selector": "[role=\"dialog\"] button:has-text(\"Move to trash\"), [role=\"dialog\"] button:has-text(\"Delete\")"
+        }
+      ],
+      "verifyRule": "Confirm delete button is clickable"
+    },
+    "mediaMenu.confirmButton": {
+      "description": "Confirm action button in media action sub-dialog",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Confirm"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Start generation"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Apply"
+        }
+      ],
+      "verifyRule": "Confirm button is clickable"
+    },
+    "mediaMenu.extendButton": {
+      "description": "Extend video menu item inside the media action menu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Extend"
+        },
+        {
+          "type": "text",
+          "text": "Extend"
+        }
+      ],
+      "verifyRule": "Extend menu item is visible"
+    },
+    "mediaMenu.extendDurationOption": {
+      "description": "Extend duration option in video extend dialog",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "radio",
+          "name": "{{duration}}"
+        },
+        {
+          "type": "text",
+          "text": "{{duration}}"
+        }
+      ],
+      "verifyRule": "Extend duration option is selectable"
+    },
+    "mediaMenu.extendPromptInput": {
+      "description": "Prompt input in video extend dialog",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "What do you want to create?"
+        },
+        {
+          "type": "css",
+          "selector": "[role=\"dialog\"] textarea, [role=\"dialog\"] [contenteditable=\"true\"]"
+        }
+      ],
+      "verifyRule": "Extend prompt input is editable"
+    },
+    "mediaMenu.editV2VButton": {
+      "description": "Edit / Animate menu item inside the media action menu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Animate"
+        },
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Edit"
+        }
+      ],
+      "verifyRule": "Edit/Animate menu item is visible"
+    },
+    "mediaMenu.editPromptInput": {
+      "description": "Prompt input in media edit dialog",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "What do you want to create?"
+        },
+        {
+          "type": "css",
+          "selector": "[role=\"dialog\"] textarea, [role=\"dialog\"] [contenteditable=\"true\"]"
+        }
+      ],
+      "verifyRule": "Edit prompt input is editable"
+    },
+    "agentChat.panelToggle": {
+      "description": "Toggle button to open the Agent chat side panel",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Use side panel"
+        },
+        {
+          "type": "aria",
+          "label": "Use side panel"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Use side panel toggle opens Agent chat panel without error dialog"
+    },
+    "agentChat.closeButton": {
+      "description": "Close button in the Agent chat side panel header",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Close"
+        },
+        {
+          "type": "aria",
+          "label": "Close"
+        }
+      ],
+      "verifyRule": "Close button is visible in Agent chat panel"
+    },
+    "agentChat.backButton": {
+      "description": "Back button in Agent session history view",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Back"
+        },
+        {
+          "type": "aria",
+          "label": "Back"
+        }
+      ],
+      "verifyRule": "Back button is visible in session history"
+    },
+    "agentChat.clearPromptButton": {
+      "description": "Clear prompt button in the Agent chat side panel",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Clear prompt"
+        },
+        {
+          "type": "aria",
+          "label": "Clear prompt"
+        }
+      ],
+      "verifyRule": "Clear prompt button is visible"
+    },
+    "agentChat.historyButton": {
+      "description": "Open Agent session history button",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Open session history"
+        },
+        {
+          "type": "aria",
+          "label": "Open session history"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Session history opens without error dialog"
+    },
+    "agentChat.newChatButton": {
+      "description": "Create new Agent chat session button",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Create new session"
+        },
+        {
+          "type": "aria",
+          "label": "Create new session"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "New chat"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "New session button is clickable without error dialog"
+    },
+    "agentChat.threadItem": {
+      "description": "Session item in Agent session history list",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "[data-chat-id=\"{{chatId}}\"], [data-session-id=\"{{chatId}}\"]"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "{{chatId}}"
+        }
+      ],
+      "verifyRule": "Session thread item is visible"
+    },
+    "agentChat.threadMenuButton": {
+      "description": "More options button on a session in Agent session history",
+      "strategies": [
+        {
+          "type": "css",
+          "selector": "[data-chat-id=\"{{chatId}}\"] button[aria-label=\"More options\"], [data-session-id=\"{{chatId}}\"] button[aria-label=\"More options\"]"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "More options"
+        },
+        {
+          "type": "aria",
+          "label": "More options"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Session More options menu opens without error dialog"
+    },
+    "agentChat.renameButton": {
+      "description": "Rename menu item inside session More options menu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Rename"
+        },
+        {
+          "type": "text",
+          "text": "Rename",
+          "exact": true
+        }
+      ],
+      "verifyRule": "Rename menu item is visible"
+    },
+    "agentChat.renameInput": {
+      "description": "Rename session input field",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "Rename"
+        },
+        {
+          "type": "css",
+          "selector": "input[type=\"text\"], [role=\"dialog\"] input"
+        }
+      ],
+      "verifyRule": "Rename input is editable"
+    },
+    "agentChat.confirmRenameButton": {
+      "description": "Confirm rename button if present",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Save"
+        },
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Rename"
+        }
+      ],
+      "verifyRule": "Confirm rename button is clickable"
+    },
+    "agentChat.deleteButton": {
+      "description": "Delete menu item inside session More options menu",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "menuitem",
+          "name": "Delete"
+        },
+        {
+          "type": "text",
+          "text": "Delete",
+          "exact": true
+        }
+      ],
+      "verifyRule": "Delete menu item is visible"
+    },
+    "agentChat.confirmDeleteButton": {
+      "description": "Confirm delete session button",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Delete"
+        },
+        {
+          "type": "css",
+          "selector": "[role=\"dialog\"] button:has-text(\"Delete\")"
+        }
+      ],
+      "verifyRule": "Confirm delete button is clickable"
+    },
+    "agentChat.messageInput": {
+      "description": "Agent chat prompt textbox",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "What do you want to create?"
+        },
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "Describe your goal"
+        },
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "What’s next?"
+        },
+        {
+          "type": "role",
+          "role": "textbox",
+          "name": "What's next?"
+        },
+        {
+          "type": "aria",
+          "label": "What do you want to create?"
+        },
+        {
+          "type": "css",
+          "selector": "[contenteditable=\"true\"]"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Agent message input accepts text without error dialog"
+    },
+    "agentChat.sendButton": {
+      "description": "Agent chat send / start generation button",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Start generation"
+        },
+        {
+          "type": "aria",
+          "label": "Start generation"
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Send button submits turn without error dialog"
+    },
+    "agentChat.approveButton": {
+      "description": "Approve tool call button in the Agent chat panel",
+      "strategies": [
+        {
+          "type": "role",
+          "role": "button",
+          "name": "Approve"
+        },
+        {
+          "type": "aria",
+          "label": "Approve"
+        },
+        {
+          "type": "css",
+          "selector": "button[data-testid=\"agent-approve\"]"
+        },
+        {
+          "type": "text",
+          "text": "Approve",
+          "exact": true
+        }
+      ],
+      "mustNotOpen": {
+        "type": "role",
+        "role": "dialog",
+        "name": "Error"
+      },
+      "verifyRule": "Approve button is visible without error dialog"
+    }
+  }
+}

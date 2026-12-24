@@ -1,0 +1,68 @@
+{
+  "host": "127.0.0.1",
+  "port": 8787,
+  "flowUrl": "https://flow.google.com",
+  "expectedAccount": "you@example.com",
+  "chromeProfile": "Default",
+  "chromeUserDataDir": "data/chrome-profile",
+  "useTempProfile": false,
+  "cdpPort": 9223,
+  "slimChromeFlags": [
+    "--disable-sync",
+    "--disable-extensions",
+    "--disk-cache-size=104857600",
+    "--media-cache-size=52428800"
+  ],
+  "dbPath": "data/flow.sqlite",
+  "mediaDir": "data/media",
+  "screenshotsDir": "data/screenshots",
+  "selectorsRegistryPath": "config/selectors.registry.json",
+  "jobTimeoutMs": 300000,
+  "actionDelayMs": 800,
+  "generationPollIntervalMs": 5000,
+  "maxPollAttempts": 120,
+  "downloadWaitMs": 30000,
+  "browserMode": "direct-cdp",
+  "headless": false,
+  "imageModels": {
+    "Nano Banana 2 Lite": "nano-banana-2-lite",
+    "Nano Banana 2.1": "nano-banana-2.1",
+    "Nano Banana 2": "nano-banana-2",
+    "Nano Banana 3": "nano-banana-3"
+  },
+  "videoModels": {
+    "Omni Flash": "omni-flash",
+    "Veo 3.1 - Lite": "veo-3.1-lite",
+    "Veo 3.1 - Fast": "veo-3.1-fast",
+    "Veo 3.1 - Quality": "veo-3.1-quality"
+  },
+  "ratios": [
+    "8:1",
+    "4:1",
+    "21:9",
+    "16:9",
+    "3:2",
+    "4:3",
+    "5:4",
+    "1:8",
+    "1:4",
+    "9:16",
+    "2:3",
+    "3:4",
+    "4:5",
+    "1:1"
+  ],
+  "defaultRatio": "4:3",
+  "videoRatios": ["9:16", "16:9"],
+  "durations": ["4s", "6s", "8s", "10s"],
+  "quantities": [1, 2, 3, 4],
+  "discoveredPages": [
+    "main",
+    "project",
+    "characters",
+    "scenes",
+    "tools",
+    "trash"
+  ],
+  "locale": "en"
+}

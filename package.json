@@ -1,0 +1,53 @@
+{
+  "name": "google-flow_mcp",
+  "version": "2.0.0",
+  "description": "MCP server for Google Flow (labs.google/fx/tools/flow) via browser automation",
+  "keywords": [
+    "Image",
+    "generation",
+    "Video",
+    "generation",
+    "browser",
+    "automation"
+  ],
+  "homepage": "https://github.com/taqi-m/google-flow-browser-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/taqi-m/google-flow-browser-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taqi-m/google-flow-browser-mcp.git"
+  },
+  "license": "MIT",
+  "author": "taqi-m",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "google-flow-mcp": "src/index.js"
+  },
+  "files": [
+    "src/",
+    "scripts/",
+    "config/flow.config.example.json",
+    "config/selectors.registry.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "launch-chrome": "node scripts/launch-chrome.js",
+    "start": "node src/index.js",
+    "start-mcp": "node src/index.js --stdio",
+    "test": "node --test tests/**/*.test.js"
+  },
+  "dependencies": {
+    "@fastify/multipart": "^9.0.0",
+    "@modelcontextprotocol/sdk": "^1.9.0",
+    "fastify": "^5.2.0",
+    "playwright": "^1.51.0",
+    "zod": "^3.24.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
