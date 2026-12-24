@@ -32,8 +32,10 @@ It provides:
    ```
    All paths default inside the repository folder (and `~/` or relative paths are resolved portably on Windows, macOS, and Linux). If Chrome is installed in a non-standard location, set `CHROME_PATH` or `"chromeExecutablePath"` in `config/flow.config.json`.
 
-3. Launch the isolated Chrome profile and sign in to Google Flow once:
+3. Launch the isolated Chrome profile and sign in to Google Flow once (or open the interactive Chrome Setup Manager to create profile subfolders under `data/profiles/`, toggle documented launch flags, and test CDP/login status):
    ```bash
+   npm run chrome          # interactive menu: profiles, launch flags, login & CDP check
+   # or directly launch the active profile:
    npm run launch-chrome
    ```
    *(On Windows, you can also double-click `launch-flow-chrome.bat`.)* Sign in to `https://flow.google.com` in that Chrome window—your session stays saved in the isolated profile.

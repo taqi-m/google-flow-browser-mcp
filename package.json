@@ -35,6 +35,7 @@
   ],
   "scripts": {
     "setup": "node scripts/setup.js",
+    "chrome": "node scripts/chrome-manager.js",
     "launch-chrome": "node scripts/launch-chrome.js",
     "start": "node src/index.js",
     "start-mcp": "node src/index.js --stdio",

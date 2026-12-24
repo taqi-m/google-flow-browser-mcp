@@ -51,6 +51,7 @@ config/
 
 scripts/
 ├── setup.js                    # One-time setup: config, data dirs, MCP snippet (npm run setup)
+├── chrome-manager.js           # Interactive Chrome profile, flags, cache & CDP menu (npm run chrome)
 └── launch-chrome.js            # Cross-platform isolated Chrome CDP launcher (npm run launch-chrome)
 
 tests/                          # Node built-in test runner (`node --test tests/**/*.test.js`)
