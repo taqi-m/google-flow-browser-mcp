@@ -10,9 +10,12 @@ import {
   findChromeExecutable,
 } from '../src/browser/profile-pool.js';
 
-export function launchFlowChrome({ configPath } = {}) {
+export function launchFlowChrome({ configPath, userDataDir: overrideDir, cdpPort: overridePort, headless: overrideHeadless, url: overrideUrl } = {}) {
   const config = loadConfig(configPath);
-  const userDataDir = assertSafeUserDataDir(config.chromeUserDataDir);
+  const userDataDir = assertSafeUserDataDir(overrideDir ?? config.chromeUserDataDir);
+  const cdpPort = overridePort ?? config.cdpPort;
+  const headless = overrideHeadless ?? config.headless;
+  const targetUrl = overrideUrl ?? config.flowUrl;
   fs.mkdirSync(userDataDir, { recursive: true });
 
   const executable = findChromeExecutable(config.chromeExecutablePath);
@@ -24,9 +27,10 @@ export function launchFlowChrome({ configPath } = {}) {
 
   const args = buildChromeArgs({
     userDataDir,
-    cdpPort: config.cdpPort,
-    headless: config.headless,
-    startUrl: config.flowUrl,
+    cdpPort,
+    headless,
+    slimChromeFlags: config.slimChromeFlags,
+    startUrl: targetUrl,
   });
 
   const child = spawn(executable, args, {
@@ -38,9 +42,9 @@ export function launchFlowChrome({ configPath } = {}) {
   return {
     pid: child.pid,
     executable,
-    cdpPort: config.cdpPort,
+    cdpPort,
     userDataDir,
-    url: config.flowUrl,
+    url: targetUrl,
   };
 }
 

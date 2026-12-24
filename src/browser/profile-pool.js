@@ -3,6 +3,12 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { FlowApiError, HTTP_STATUS } from '../state/errors.js';
 
+export const CORE_CHROME_FLAGS = Object.freeze([
+  '--no-first-run',
+  '--no-default-browser-check',
+  '--remote-allow-origins=*',
+]);
+
 export const SLIM_CHROME_FLAGS = Object.freeze([
   '--no-first-run',
   '--no-default-browser-check',
@@ -58,15 +64,24 @@ export function buildChromeArgs({
   userDataDir,
   cdpPort = DEFAULT_CDP_PORT,
   headless = false,
+  slimChromeFlags,
   extraFlags = [],
   startUrl = 'about:blank',
 } = {}) {
   const safeDir = assertSafeUserDataDir(userDataDir);
+  const baseFlags = Array.isArray(slimChromeFlags)
+    ? [...CORE_CHROME_FLAGS, ...slimChromeFlags]
+    : SLIM_CHROME_FLAGS;
   const args = [
     `--remote-debugging-port=${cdpPort}`,
     `--user-data-dir=${safeDir}`,
-    ...SLIM_CHROME_FLAGS,
   ];
+
+  for (const flag of baseFlags) {
+    if (flag && !args.includes(flag)) {
+      args.push(flag);
+    }
+  }
 
   if (headless) {
     args.push('--headless=new');
@@ -307,6 +322,7 @@ export class ProfilePool {
         userDataDir: safeDir,
         cdpPort,
         headless,
+        slimChromeFlags: this.config.slimChromeFlags,
         extraFlags,
         startUrl: opts.startUrl || 'about:blank',
       });
